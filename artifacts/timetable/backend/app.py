@@ -14,12 +14,12 @@ app = Flask(__name__)
 CORS(app)
 
 
-@app.route('/api/health', methods=['GET'])
+@app.route('/health', methods=['GET'])
 def health():
     return jsonify({"status": "ok"})
 
 
-@app.route('/api/generate', methods=['POST'])
+@app.route('/generate', methods=['POST'])
 def generate():
     try:
         data = request.get_json(force=True)
