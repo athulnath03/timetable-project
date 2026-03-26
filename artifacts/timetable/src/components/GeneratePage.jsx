@@ -28,7 +28,8 @@ export default function GeneratePage() {
     setLoading(true); setError(null)
     try {
       const payload = { days, periods_per_day: periods, classes, subjects }
-      const res = await axios.post('/generate', payload)
+      const apiBase = import.meta.env.VITE_API_URL || ''
+      const res = await axios.post(`${apiBase}/generate`, payload)
       setTimetable(res.data)
     } catch (e) {
       setError(e.response?.data?.error || e.message)
