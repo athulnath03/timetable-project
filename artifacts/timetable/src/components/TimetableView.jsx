@@ -1,34 +1,45 @@
 import React from 'react'
-import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material'
+import {
+  Paper, Table, TableBody, TableCell, TableContainer,
+  TableHead, TableRow, Typography, Box
+} from '@mui/material'
 
-export default function TimetableView({timetable}){
-  if(!timetable) return null
+export default function TimetableView({ timetable }) {
+  if (!timetable) return null
   const { days, periods_per_day, grid } = timetable
   return (
-    <div>
-      {Object.keys(grid).map(cls=>(
-        <div key={cls} style={{marginBottom:24}}>
-          <Typography variant="h6" sx={{mb:1}}>{cls}</Typography>
-          <TableContainer component={Paper}>
-            <Table size="small">
-              <TableHead>
-                <TableRow>
-                  <TableCell>Day / Period</TableCell>
-                  {Array.from({length:periods_per_day}).map((_,i)=>(<TableCell key={i}>P{i+1}</TableCell>))}
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {grid[cls].map((row,ri)=>(
-                  <TableRow key={ri}>
-                    <TableCell><strong>{days[ri]}</strong></TableCell>
-                    {row.map((cell,ci)=>(<TableCell key={ci} style={{whiteSpace:'pre-line'}}>{cell}</TableCell>))}
+    <Box>
+      {Object.keys(grid).map(cls => (
+        <Box key={cls} sx={{ mb: 3 }}>
+          <Typography variant="h6" sx={{ mb: 1 }}>{cls}</Typography>
+          <Box sx={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+            <TableContainer component={Paper} sx={{ minWidth: 400 }}>
+              <Table size="small">
+                <TableHead>
+                  <TableRow>
+                    <TableCell sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>Day</TableCell>
+                    {Array.from({ length: periods_per_day }).map((_, i) => (
+                      <TableCell key={i} sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>P{i + 1}</TableCell>
+                    ))}
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </div>
+                </TableHead>
+                <TableBody>
+                  {grid[cls].map((row, ri) => (
+                    <TableRow key={ri}>
+                      <TableCell sx={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{days[ri]}</TableCell>
+                      {row.map((cell, ci) => (
+                        <TableCell key={ci} sx={{ whiteSpace: 'pre-line', fontSize: { xs: 12, sm: 14 } }}>
+                          {cell}
+                        </TableCell>
+                      ))}
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </Box>
+        </Box>
       ))}
-    </div>
+    </Box>
   )
 }
