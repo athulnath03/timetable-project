@@ -1,0 +1,33 @@
+kind = "web"
+previewPath = "/"
+title = "Automatic Timetable Generator"
+version = "1.0.0"
+id = "artifacts/timetable"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23989
+
+[services.development]
+run = "bash -c 'pnpm --filter @workspace/timetable run build && python backend/app.py'"
+
+[services.production]
+
+[services.production.build]
+args = ["pnpm", "--filter", "@workspace/timetable", "run", "build"]
+
+[services.production.run]
+args = ["python", "artifacts/timetable/backend/app.py"]
+
+[services.production.run.env]
+PORT = "23989"
+
+[services.env]
+PORT = "23989"
+BASE_PATH = "/"
